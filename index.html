@@ -1,0 +1,533 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Rapport de Prospection — Cabinets Indépendants Île-de-France | Corly</title>
+  <link href="https://fonts.googleapis.com/css2?family=Lora:ital,wght@0,400;0,500;0,600;0,700;1,400;1,500&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --brun: #2a231a;
+      --brun-profond: #1f1a14;
+      --brun-surface: #342d24;
+      --brun-doux: #3e362c;
+      --or: #d09215;
+      --or-vif: #dca025;
+      --or-clair: #e8b84a;
+      --or-pale: #faf2e0;
+      --or-fonce: #a07010;
+      --violet-doux: #8a7198;
+      --violet-tres-pale: #f4f0f8;
+      --violet-subtil: #352838;
+      --rouge: #b83a2e;
+      --rouge-pale: #fcf0ee;
+      --vert: #1a8f52;
+      --vert-pale: #eef8f2;
+      --gris-50: #faf9f7;
+      --gris-100: #f3f2ef;
+      --gris-200: #e6e4df;
+      --gris-300: #d0cec8;
+      --gris-400: #9c9a92;
+      --gris-500: #706e66;
+      --gris-600: #4a4840;
+      --blanc: #ffffff;
+    }
+
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+    body {
+      background: var(--gris-100);
+      padding: 2.5rem 1rem;
+      font-family: 'Lora', Georgia, 'Times New Roman', serif;
+      color: var(--gris-600);
+      font-weight: 400;
+      line-height: 1.75;
+      font-size: 0.88rem;
+    }
+
+    .container {
+      max-width: 920px;
+      margin: 0 auto;
+      background: var(--blanc);
+      border-radius: 3px;
+      box-shadow: 0 1px 3px rgba(0,0,0,0.05), 0 4px 20px rgba(0,0,0,0.03);
+    }
+
+    /* HEADER */
+    .header {
+      background: linear-gradient(155deg, var(--brun-profond) 0%, var(--brun) 85%, var(--violet-subtil) 100%);
+      padding: 3rem 3.5rem 2.75rem;
+      position: relative;
+    }
+    .header::before {
+      content: '';
+      position: absolute;
+      top: 0; left: 0; right: 0;
+      height: 3px;
+      background: linear-gradient(90deg, var(--or), var(--or-vif), var(--or));
+    }
+    .header .brand {
+      font-family: 'Lora', serif;
+      font-weight: 700;
+      font-size: 0.7rem;
+      letter-spacing: 0.22em;
+      text-transform: uppercase;
+      color: var(--or-vif);
+    }
+    .header h1 {
+      font-family: 'Lora', serif;
+      font-size: 2.1rem;
+      font-weight: 700;
+      color: var(--blanc);
+      letter-spacing: -0.02em;
+      line-height: 1.3;
+      margin: 0.9rem 0 0 0;
+    }
+    .header .subtitle {
+      color: var(--gris-300);
+      font-size: 0.82rem;
+      margin-top: 0.5rem;
+    }
+    .header .subtitle span { color: var(--or-clair); font-weight: 500; }
+    .header .meta {
+      color: var(--gris-400);
+      font-size: 0.72rem;
+      margin-top: 1.25rem;
+      padding-top: 1rem;
+      border-top: 1px solid rgba(255,255,255,0.07);
+    }
+
+    /* CONTENT */
+    .content { padding: 2.5rem 3.5rem; }
+
+    h2 {
+      font-family: 'Lora', serif;
+      font-size: 1.6rem;
+      font-weight: 700;
+      color: var(--brun);
+      margin-top: 3rem;
+      margin-bottom: 0.5rem;
+      letter-spacing: -0.01em;
+      line-height: 1.3;
+    }
+    h2::after {
+      content: '';
+      display: block;
+      width: 36px;
+      height: 2px;
+      background: var(--or);
+      margin-top: 0.6rem;
+      margin-bottom: 1.25rem;
+    }
+    h3 {
+      font-family: 'Lora', serif;
+      font-size: 1.25rem;
+      font-weight: 600;
+      color: var(--brun);
+    }
+
+    /* KPI GRID */
+    .kpi-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      border: 1px solid var(--gris-200);
+      border-radius: 3px;
+      overflow: hidden;
+      margin-top: 1.5rem;
+    }
+    .kpi-cell {
+      padding: 1.5rem 1.25rem;
+      text-align: center;
+      border-right: 1px solid var(--gris-200);
+      border-bottom: 1px solid var(--gris-200);
+    }
+    .kpi-cell:nth-child(3n) { border-right: none; }
+    .kpi-cell .number {
+      font-family: 'Lora', serif;
+      font-size: 2.2rem;
+      font-weight: 700;
+      color: var(--brun);
+      line-height: 1;
+    }
+    .kpi-cell .number.accent { color: var(--or); }
+    .kpi-cell .label {
+      font-family: 'Lora', serif;
+      font-size: 0.68rem;
+      color: var(--gris-400);
+      text-transform: uppercase;
+      letter-spacing: 0.08em;
+      margin-top: 0.5rem;
+    }
+
+    /* CONTEXT BOX */
+    .context-box {
+      background: var(--gris-50);
+      border: 1px solid var(--gris-200);
+      border-left: 3px solid var(--or);
+      border-radius: 0 3px 3px 0;
+      padding: 1.25rem 1.75rem;
+      margin-top: 1.5rem;
+    }
+    .context-box p { font-size: 0.86rem; line-height: 1.7; }
+    .context-box strong { color: var(--brun); font-weight: 600; }
+
+    /* PROGRESS BARS */
+    .stat-row { margin-top: 1rem; }
+    .stat-label {
+      display: flex;
+      justify-content: space-between;
+      font-size: 0.8rem;
+      color: var(--gris-600);
+      margin-bottom: 0.3rem;
+    }
+    .stat-label .val { font-weight: 600; color: var(--brun); }
+    .progress { background: var(--gris-200); border-radius: 2px; height: 5px; }
+    .bar-or { background: var(--or); height: 5px; border-radius: 2px; }
+    .bar-vert { background: var(--vert); height: 5px; border-radius: 2px; }
+    .bar-violet { background: var(--violet-doux); height: 5px; border-radius: 2px; }
+
+    /* TABLE */
+    table { width: 100%; border-collapse: collapse; margin-top: 1.25rem; font-size: 0.82rem; }
+    thead th {
+      background: var(--gris-50);
+      color: var(--gris-500);
+      font-family: 'Lora', serif;
+      font-weight: 600;
+      font-size: 0.68rem;
+      letter-spacing: 0.06em;
+      text-transform: uppercase;
+      padding: 0.7rem 0.85rem;
+      border-bottom: 2px solid var(--gris-200);
+      text-align: left;
+    }
+    tbody td {
+      padding: 0.75rem 0.85rem;
+      border-bottom: 1px solid var(--gris-100);
+      vertical-align: top;
+    }
+    tbody tr:hover { background: var(--or-pale); }
+
+    /* TIER BADGES */
+    .tier-badge {
+      display: inline-block;
+      padding: 0.2rem 0.55rem;
+      border-radius: 2px;
+      font-size: 0.7rem;
+      font-weight: 700;
+      letter-spacing: 0.05em;
+    }
+    .tier-a { background: var(--or-pale); color: var(--or-fonce); }
+    .tier-b { background: var(--violet-tres-pale); color: var(--violet-doux); }
+    .tier-c { background: var(--gris-100); color: var(--gris-400); }
+
+    /* SCORE BAR */
+    .score-bar { display: flex; align-items: center; gap: 0.4rem; }
+    .score-bar .track { height: 4px; background: var(--gris-200); border-radius: 2px; width: 48px; }
+    .score-bar .track .fill { height: 100%; background: var(--or); border-radius: 2px; }
+    .score-bar .val { font-weight: 600; font-size: 0.8rem; color: var(--brun); }
+
+    /* CATEGORIES GRID */
+    .cat-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 0.5rem;
+      margin-top: 1rem;
+    }
+    .cat-item {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 0.6rem 0.9rem;
+      background: var(--gris-50);
+      border: 1px solid var(--gris-200);
+      border-radius: 2px;
+    }
+    .cat-item .cat-name { font-size: 0.8rem; color: var(--gris-600); }
+    .cat-item .cat-count {
+      font-size: 0.78rem;
+      font-weight: 700;
+      color: var(--brun);
+      background: var(--or-pale);
+      padding: 0.1rem 0.45rem;
+      border-radius: 2px;
+    }
+
+    /* RECO BOX */
+    .reco-box {
+      background: linear-gradient(155deg, var(--brun-profond) 0%, var(--brun) 90%, var(--violet-subtil) 100%);
+      border-radius: 3px;
+      padding: 2rem 2.25rem;
+      margin-top: 1.25rem;
+    }
+    .reco-box h3 { color: var(--blanc); font-size: 1.3rem; margin-bottom: 1.25rem; }
+    .reco-item { margin-top: 1rem; padding-top: 1rem; border-top: 1px solid rgba(255,255,255,0.07); }
+    .reco-item:first-of-type { margin-top: 0; padding-top: 0; border-top: none; }
+    .reco-item .reco-tier { color: var(--or-clair); font-weight: 700; font-size: 0.73rem; text-transform: uppercase; letter-spacing: 0.1em; }
+    .reco-item p { color: rgba(255,255,255,0.55); font-size: 0.84rem; margin-top: 0.3rem; line-height: 1.6; }
+    .reco-item strong { color: rgba(255,255,255,0.85); font-weight: 600; }
+
+    /* FOOTER */
+    .footer {
+      text-align: center;
+      padding: 1.5rem 3.5rem;
+      border-top: 1px solid var(--gris-200);
+      color: var(--gris-400);
+      font-size: 0.7rem;
+    }
+    .footer .brand-name { font-weight: 600; color: var(--gris-500); }
+
+    /* UTILS */
+    .mt-sm { margin-top: 0.75rem; }
+    .two-col { display: grid; grid-template-columns: 1fr 1fr; gap: 2rem; margin-top: 1.25rem; }
+    a { color: var(--or-fonce); text-decoration: none; }
+    a:hover { text-decoration: underline; }
+    .email-cell { font-size: 0.75rem; word-break: break-all; }
+    .note-cell { font-weight: 600; color: var(--brun); }
+    .city-cell { color: var(--gris-500); }
+  </style>
+</head>
+<body>
+<div class="container">
+
+  <!-- HEADER -->
+  <div class="header">
+    <div class="brand">ZENITHIA · Google Maps Prospector</div>
+    <h1>Cabinets Indépendants — Île-de-France</h1>
+    <div class="subtitle">
+      Recherche : <span>Courtage crédit · Assurance emprunteur · Gestion de patrimoine · CGP · CGPI</span><br>
+      Zone : <span>Île-de-France, France</span>
+    </div>
+    <div class="meta">
+      Rapport généré le 27 mars 2026 &nbsp;·&nbsp; 621 fiches brutes scrappées &nbsp;·&nbsp; 360 leads qualifiés après traitement &nbsp;·&nbsp; Pour : <strong style="color:var(--or-clair)">Corly</strong>
+    </div>
+  </div>
+
+  <div class="content">
+
+    <!-- KPI -->
+    <h2>Vue d'ensemble</h2>
+
+    <div class="kpi-grid">
+      <div class="kpi-cell">
+        <div class="number accent">360</div>
+        <div class="label">Leads qualifiés</div>
+      </div>
+      <div class="kpi-cell">
+        <div class="number accent">210</div>
+        <div class="label">Tier A — Prioritaires</div>
+      </div>
+      <div class="kpi-cell">
+        <div class="number">134</div>
+        <div class="label">Tier B — À travailler</div>
+      </div>
+      <div class="kpi-cell">
+        <div class="number">59%</div>
+        <div class="label">Taux avec email</div>
+      </div>
+      <div class="kpi-cell">
+        <div class="number">97%</div>
+        <div class="label">Taux avec téléphone</div>
+      </div>
+      <div class="kpi-cell">
+        <div class="number">4.8★</div>
+        <div class="label">Note Google moyenne</div>
+      </div>
+    </div>
+
+    <!-- CONTEXTE -->
+    <div class="context-box mt-sm">
+      <p>
+        <strong>Contexte commercial Corly :</strong> Système d'automatisation clé en main pour la génération de rendez-vous qualifiés, destiné aux cabinets de courtage indépendants (crédit immobilier, assurance emprunteur, gestion de patrimoine). Cibles idéales : structures de 1 à 50 personnes avec un dirigeant unique, 20+ avis Google, présence web active, note entre 3,5 et 4,5 étoiles.<br><br>
+        <strong>Méthodologie :</strong> 621 fiches Google Maps collectées sur 9 termes de recherche · Exclusion des grands réseaux (CAFPI, Meilleurtaux, AXA, BNP…), banques, notaires et cabinets avec moins de 5 avis · 258 exclusions · Déduplication par Place ID + correspondance nom/ville · Scoring sur 9 critères (email, téléphone, site web, note, volume d'avis).
+      </p>
+    </div>
+
+    <!-- TAUX DE COUVERTURE -->
+    <h2>Couverture des données</h2>
+
+    <div class="two-col">
+      <div>
+        <div class="stat-row">
+          <div class="stat-label"><span>Téléphone disponible</span><span class="val">350 / 360 — 97%</span></div>
+          <div class="progress"><div class="bar-or" style="width:97%"></div></div>
+        </div>
+        <div class="stat-row">
+          <div class="stat-label"><span>Site web présent</span><span class="val">325 / 360 — 90%</span></div>
+          <div class="progress"><div class="bar-or" style="width:90%"></div></div>
+        </div>
+        <div class="stat-row">
+          <div class="stat-label"><span>Email extrait</span><span class="val">213 / 360 — 59%</span></div>
+          <div class="progress"><div class="bar-vert" style="width:59%"></div></div>
+        </div>
+      </div>
+      <div>
+        <div class="stat-row">
+          <div class="stat-label"><span>Leads Tier A</span><span class="val">210 / 360 — 58%</span></div>
+          <div class="progress"><div class="bar-or" style="width:58%"></div></div>
+        </div>
+        <div class="stat-row">
+          <div class="stat-label"><span>Leads Tier B</span><span class="val">134 / 360 — 37%</span></div>
+          <div class="progress"><div class="bar-violet" style="width:37%"></div></div>
+        </div>
+        <div class="stat-row">
+          <div class="stat-label"><span>Leads Tier C</span><span class="val">16 / 360 — 4%</span></div>
+          <div class="progress"><div class="bar-or" style="width:4%"></div></div>
+        </div>
+      </div>
+    </div>
+
+    <!-- TOP CATÉGORIES -->
+    <h2>Répartition par type de cabinet</h2>
+    <div class="cat-grid">
+      <div class="cat-item">
+        <span class="cat-name">Conseil en investissement (CGP/CGPI)</span>
+        <span class="cat-count">92</span>
+      </div>
+      <div class="cat-item">
+        <span class="cat-name">Courtier d'assurances</span>
+        <span class="cat-count">70</span>
+      </div>
+      <div class="cat-item">
+        <span class="cat-name">Courtier en prêts hypothécaires</span>
+        <span class="cat-count">69</span>
+      </div>
+      <div class="cat-item">
+        <span class="cat-name">Conseiller financier</span>
+        <span class="cat-count">29</span>
+      </div>
+      <div class="cat-item">
+        <span class="cat-name">Service de conseil en crédit</span>
+        <span class="cat-count">28</span>
+      </div>
+      <div class="cat-item">
+        <span class="cat-name">Agence d'assurance indépendante</span>
+        <span class="cat-count">11</span>
+      </div>
+    </div>
+
+    <!-- TOP 10 -->
+    <h2>Top 10 leads prioritaires</h2>
+    <p style="color:var(--gris-500);font-size:0.82rem;">Les cabinets ci-dessous ont obtenu le score maximum (8/9) selon le modèle de scoring Corly. Tous disposent d'un email, d'un téléphone, d'un site web et d'une note Google correcte.</p>
+
+    <table>
+      <thead>
+        <tr>
+          <th>Cabinet</th>
+          <th>Ville</th>
+          <th>Note · Avis</th>
+          <th>Contact</th>
+          <th>Score</th>
+          <th>Tier</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr>
+          <td><strong>CGP77</strong><br><a href="https://www.cgp77.fr/" target="_blank">cgp77.fr</a></td>
+          <td class="city-cell">Montereau-Fault-Yonne</td>
+          <td class="note-cell">4.9★ · 12 avis</td>
+          <td class="email-cell">+33 7 50 45 17 84<br>contact@cgp77.fr</td>
+          <td><div class="score-bar"><div class="track"><div class="fill" style="width:89%"></div></div><span class="val">8</span></div></td>
+          <td><span class="tier-badge tier-a">A</span></td>
+        </tr>
+        <tr>
+          <td><strong>Antoine Guérin Conseil en Patrimoine</strong><br><a href="https://agcpf.fr/" target="_blank">agcpf.fr</a></td>
+          <td class="city-cell">Essonne / Yvelines</td>
+          <td class="note-cell">5★ · 11 avis</td>
+          <td class="email-cell">+33 7 86 92 82 62<br>agcpf@outlook.fr</td>
+          <td><div class="score-bar"><div class="track"><div class="fill" style="width:89%"></div></div><span class="val">8</span></div></td>
+          <td><span class="tier-badge tier-a">A</span></td>
+        </tr>
+        <tr>
+          <td><strong>Paris Gestion Patrimoine</strong><br><a href="https://paris-gestion-patrimoine.com" target="_blank">paris-gestion-patrimoine.com</a></td>
+          <td class="city-cell">Paris</td>
+          <td class="note-cell">5★ · 14 avis</td>
+          <td class="email-cell">+33 9 78 80 00 14<br>contact@paris-gestion-patrimoine.com</td>
+          <td><div class="score-bar"><div class="track"><div class="fill" style="width:89%"></div></div><span class="val">8</span></div></td>
+          <td><span class="tier-badge tier-a">A</span></td>
+        </tr>
+        <tr>
+          <td><strong>Stéphanie Daudon — SD Invest & Patrimoine</strong><br><a href="https://www.sd-investetpatrimoine.com" target="_blank">sd-investetpatrimoine.com</a></td>
+          <td class="city-cell">Saint-Maur-des-Fossés</td>
+          <td class="note-cell">5★ · 132 avis</td>
+          <td class="email-cell">+33 6 11 62 56 66<br>stephanie.daudon@gmail.com</td>
+          <td><div class="score-bar"><div class="track"><div class="fill" style="width:89%"></div></div><span class="val">8</span></div></td>
+          <td><span class="tier-badge tier-a">A</span></td>
+        </tr>
+        <tr>
+          <td><strong>2b Patrimoine</strong><br><a href="https://www.2bpatrimoine.com" target="_blank">2bpatrimoine.com</a></td>
+          <td class="city-cell">Boulogne-Billancourt</td>
+          <td class="note-cell">4.8★ · 12 avis</td>
+          <td class="email-cell">+33 1 88 89 82 48<br>christophe.decaix@2bpatrimoine.com</td>
+          <td><div class="score-bar"><div class="track"><div class="fill" style="width:89%"></div></div><span class="val">8</span></div></td>
+          <td><span class="tier-badge tier-a">A</span></td>
+        </tr>
+        <tr>
+          <td><strong>Cabinet Futur-Patrimoine</strong><br><a href="http://www.futur-patrimoine.fr/" target="_blank">futur-patrimoine.fr</a></td>
+          <td class="city-cell">Sucy-en-Brie</td>
+          <td class="note-cell">5★ · 164 avis</td>
+          <td class="email-cell">+33 6 31 16 34 56<br>fadizakaria@futur-patrimoine.fr</td>
+          <td><div class="score-bar"><div class="track"><div class="fill" style="width:89%"></div></div><span class="val">8</span></div></td>
+          <td><span class="tier-badge tier-a">A</span></td>
+        </tr>
+        <tr>
+          <td><strong>Influence Patrimoine</strong><br><a href="https://influence-patrimoine.fr/" target="_blank">influence-patrimoine.fr</a></td>
+          <td class="city-cell">Paris</td>
+          <td class="note-cell">4.9★ · 113 avis</td>
+          <td class="email-cell">+33 9 81 94 88 08<br>contact@influence-patrimoine.fr</td>
+          <td><div class="score-bar"><div class="track"><div class="fill" style="width:89%"></div></div><span class="val">8</span></div></td>
+          <td><span class="tier-badge tier-a">A</span></td>
+        </tr>
+        <tr>
+          <td><strong>Maetik Courtage</strong><br><a href="http://maetik-courtage.fr/" target="_blank">maetik-courtage.fr</a></td>
+          <td class="city-cell">Dourdan</td>
+          <td class="note-cell">5★ · 10 avis</td>
+          <td class="email-cell">+33 6 21 55 45 86<br>maetik.courtage@gmail.com</td>
+          <td><div class="score-bar"><div class="track"><div class="fill" style="width:89%"></div></div><span class="val">8</span></div></td>
+          <td><span class="tier-badge tier-a">A</span></td>
+        </tr>
+        <tr>
+          <td><strong>Quiniou Conseil Financement</strong><br><a href="http://www.qcf-credits.fr/" target="_blank">qcf-credits.fr</a></td>
+          <td class="city-cell">Étampes</td>
+          <td class="note-cell">5★ · 5 avis</td>
+          <td class="email-cell">+33 6 37 15 76 61<br>quiniou@qcf-credits.fr</td>
+          <td><div class="score-bar"><div class="track"><div class="fill" style="width:89%"></div></div><span class="val">8</span></div></td>
+          <td><span class="tier-badge tier-a">A</span></td>
+        </tr>
+        <tr>
+          <td><strong>Courcelle AB Courtage</strong><br><a href="https://agence.abcourtage.com/etampes" target="_blank">abcourtage.com</a></td>
+          <td class="city-cell">Étampes</td>
+          <td class="note-cell">5★ · 14 avis</td>
+          <td class="email-cell">+33 6 07 83 53 24<br>elodie.guibert@abcourtage.com</td>
+          <td><div class="score-bar"><div class="track"><div class="fill" style="width:89%"></div></div><span class="val">8</span></div></td>
+          <td><span class="tier-badge tier-a">A</span></td>
+        </tr>
+      </tbody>
+    </table>
+
+    <!-- RECOMMANDATIONS -->
+    <h2>Recommandations d'approche</h2>
+    <div class="reco-box">
+      <h3>Stratégie de prospection Corly</h3>
+      <div class="reco-item">
+        <div class="reco-tier">Tier A — 210 cabinets · Priorité immédiate</div>
+        <p>Ces cabinets cumulent email direct, téléphone, site web et une activité Google Maps confirmée. <strong>Approche recommandée :</strong> email personnalisé mentionnant leur volume d'avis et leur activité visible sur Google — preuve que vous avez fait vos recherches. Objet type : "Vous traitez [X] dossiers par mois — comment automatiser vos relances sans recruter". Le dirigeant décide seul : pas de processus d'achat long.</p>
+      </div>
+      <div class="reco-item">
+        <div class="reco-tier">Tier B — 134 cabinets · Second passage</div>
+        <p>Bons signaux de qualité mais un canal de contact manquant (souvent l'email). <strong>Approche recommandée :</strong> appel téléphonique direct. Le dirigeant décroche souvent lui-même. Angle d'accroche : volume de leads et problème de relance manuelle. Qualifier rapidement en 2 questions : "Combien de leads entrants par mois ?" et "Comment vous les relancez aujourd'hui ?".</p>
+      </div>
+      <div class="reco-item">
+        <div class="reco-tier">Signal à surveiller dans les avis</div>
+        <p>Plusieurs fiches Tier A mentionnent des avis clients relatifs à la <strong>réactivité</strong> et au <strong>suivi</strong> — signal direct de la douleur que Corly résout. Ces cabinets sont à prioriser car leur besoin est déjà exprimé publiquement par leurs propres clients.</p>
+      </div>
+    </div>
+
+  </div><!-- /content -->
+
+  <div class="footer">
+    Rapport de prospection Google Maps &nbsp;·&nbsp; <span class="brand-name">ZenithIA</span> &amp; Enzo Donati &nbsp;·&nbsp; 27 mars 2026
+  </div>
+
+</div>
+</body>
+</html>
